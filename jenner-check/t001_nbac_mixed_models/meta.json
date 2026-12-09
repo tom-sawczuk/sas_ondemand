@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_nbac_mixed_models",
+  "source_file": "nba_combine/nbac_script.sas",
+  "source_blob_sha": "d02d299266dc6b0ee53b21b02c63eb04b9c21c32",
+  "source_commit": "6e7f856398c250150797ea56dcaf2782bc99b92b",
+  "notes": "NBA Combine jump-height models: intercept-only, two-way ANOVA and random-intercept PROC MIXED steps, run on 90 sample rows inlined from data.csv"
+}

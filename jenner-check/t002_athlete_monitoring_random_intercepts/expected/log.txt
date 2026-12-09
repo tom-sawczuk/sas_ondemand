@@ -1,0 +1,139 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* library standing in for the tutorial's mon library */
+5          libname mon '.';
+NOTE: Library MON assigned path=..
+6
+7          /* sample rows from athlete_monitoring/data_1.csv and data_2.csv */
+8          data mon.data1;
+9          	infile datalines dsd truncover;
+10         	input NameID DWB100 mcsleep_sas mcload_sas z2sleep z2load zgroupsleep;
+11         	datalines;
+103        ;
+104        run;
+NOTE: DATA MON.DATA1
+
+NOTE: Processing inline DATALINES (91 lines)
+
+NOTE: The data set MON.DATA1 has 91 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+105
+106        * Let's try another example, this time using athlete monitoring data. When working
+107        * with multiple measurements from the same person (i.e. repeated measures), we know
+108        * that there is no chance the data is independent. Athlete monitoring data is a prime
+109        * example. Some athletes will always feel better than others, some will get extremely
+110        * fatigued by training, others will handle it better. As such, it is important that
+111        * we account for all of these correlations/differences within the models we produce.
+112        * We will do that here.
+113
+114        * As a reference point, let's start with the null model like last time;
+115        proc mixed data=mon.data1 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+116        	model DWB100 = ;
+117        	estimate "Intercept" int 1/cl;
+118        run;
+NOTE: PROC MIXED data=MON.DATA1
+
+119
+120        * Now, we group sleep into z-score groups (LOW: <-1z, MED: -1z to 1z, HIGH >1z) and
+121        * run a random intercept mixed model. This works exactly the same as last time;
+122        proc mixed data=mon.data1 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+123        	class NameID zgroupsleep;
+124        	model DWB100 = zgroupsleep/solution;
+125        	random intercept/subject=NameID solution;
+126        	estimate "Intercept" int 1/cl;
+127        	estimate "Int 9"  int 1 | int 1 /subject 0 0 0 0 0 0 0 0 1 cl;
+128        	estimate "Int 11" int 1 | int 1 /subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+129        	estimate "Int 12" int 1 | int 1 /subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+130        	estimate "Int 13" int 1 | int 1 /subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+131        	lsmeans zgroupsleep/pdiff=all cl;
+132        	estimate "Athlete 9: Low"  int 1 zgroupsleep 1 0 0 | int 1 /subject 0 0 0 0 0 0 0 0 1 cl;
+133        	estimate "Athlete 9: Med"  int 1 zgroupsleep 0 1 0 | int 1 /subject 0 0 0 0 0 0 0 0 1 cl;
+134        	estimate "Athlete 9: High" int 1 zgroupsleep 0 0 1 | int 1 /subject 0 0 0 0 0 0 0 0 1 cl;
+135        	estimate "Athlete 11: Low" int 1 zgroupsleep 1 0 0 | int 1 /subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+136        	estimate "Athlete 11: Med" int 1 zgroupsleep 0 1 0 | int 1 /subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+137        	estimate "Athlete 11: High"int 1 zgroupsleep 0 0 1 | int 1 /subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+138        	estimate "Athlete 12: Low" int 1 zgroupsleep 1 0 0 | int 1 /subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+139        	estimate "Athlete 12: Med" int 1 zgroupsleep 0 1 0 | int 1 /subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+140        	estimate "Athlete 12: High"int 1 zgroupsleep 0 0 1 | int 1 /subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+141        	estimate "Athlete 13: Low" int 1 zgroupsleep 1 0 0 | int 1 /subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+142        	estimate "Athlete 13: Med" int 1 zgroupsleep 0 1 0 | int 1 /subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+143        	estimate "Athlete 13: High"int 1 zgroupsleep 0 0 1 | int 1 /subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+144        run;
+NOTE: PROC MIXED data=MON.DATA1
+
+145
+146        * The problem with discretising a continous measure such as sleep like we have done so
+147        * far is the amount of information we lose in doing it. Sometimes that's a good thing
+148        * as it simplifies the problem, but sometimes the amount of information and model
+149        * flexibility we lose isn't worth it. Let's have a look at the same analysis, but using
+150        * sleep as a continous variable. With sleep as a continuous variable, we now don't have
+151        * the point estimates we have been using previously, we can simply fit a line through
+152        * the athletes' individual data. This is still a random intercepts model;
+153        proc mixed data=mon.data1 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+154        	class NameID;
+155        	model DWB100 = mcsleep_sas/solution;
+156        	random intercept/subject=NameID solution;
+157        	estimate "1hr sleep" mcsleep_sas 1/cl;
+158        	estimate "Intercept -6" int 1 mcsleep_sas -6/cl;
+159        	estimate "Intercept +8" int 1 mcsleep_sas 8/cl;
+160        	estimate "Athlete 9 -6"  int 1 mcsleep_sas -6| int 1/subject 0 0 0 0 0 0 0 0 1 cl;
+161        	estimate "Athlete 9 +8"  int 1 mcsleep_sas 8| int 1/subject 0 0 0 0 0 0 0 0 1 cl;
+162        	estimate "Athlete 11 -6" int 1 mcsleep_sas -6| int 1/subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+163        	estimate "Athlete 11 +8" int 1 mcsleep_sas 8| int 1/subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+164        	estimate "Athlete 12 -6" int 1 mcsleep_sas -6| int 1/subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+165        	estimate "Athlete 12 +8" int 1 mcsleep_sas 8| int 1/subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+166        	estimate "Athlete 13 -6" int 1 mcsleep_sas -6| int 1/subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+167        	estimate "Athlete 13 -6" int 1 mcsleep_sas 8| int 1/subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+168        run;
+NOTE: PROC MIXED data=MON.DATA1
+
+169
+170        * Using a random intercept with a covariate is good as it allows for some of the
+171        * variation between athletes to be accounted for, but it's also limited because every
+172        * athlete's intercept must have the same gradient as the covariate mean. To change
+173        * this, we can use a random slopes model, which allows every athlete to have their
+174        * own intercept AND slope, giving the model full flexibility to model the response;
+175        proc mixed data=mon.data1 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+176        	class NameID;
+177        	model DWB100 = mcsleep_sas/solution;
+178        	random intercept mcsleep_sas/subject=NameID solution type=un;
+179        	estimate "1hr sleep" mcsleep_sas 1/cl;
+180        	estimate "Intercept -6" int 1 mcsleep_sas -6/cl;
+181        	estimate "Intercept +8" int 1 mcsleep_sas 8/cl;
+182        	estimate "Athlete 9 -6"  int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 1 cl;
+183        	estimate "Athlete 9 +8"  int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 1 cl;
+184        	estimate "Athlete 11 -6" int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+185        	estimate "Athlete 11 +8" int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+186        	estimate "Athlete 12 -6" int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+187        	estimate "Athlete 12 +8" int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+188        	estimate "Athlete 13 -6" int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+189        	estimate "Athlete 13 +8" int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+190        run;
+NOTE: PROC MIXED data=MON.DATA1
+
+191
+192        * Now that we've got a pretty good understanding of the relationship between sleep and
+193        * DWB at an individual level, let's add training load to the model;
+194        proc mixed data=mon.data1 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+195        	class NameID;
+196        	model DWB100 = mcsleep_sas mcload_sas/solution;
+197        	random intercept mcsleep_sas /subject=NameID solution type=un;
+198        	estimate "1hr sleep" mcsleep_sas 1/cl;
+199        	estimate "1 unit load" mcload_sas 1/cl;
+200        	estimate "Intercept -6" int 1 mcsleep_sas -6/cl;
+201        	estimate "Intercept +8" int 1 mcsleep_sas 8/cl;
+202        	estimate "Athlete 9 -6"  int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 1 cl;
+203        	estimate "Athlete 9 +8"  int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 1 cl;
+204        	estimate "Athlete 11 -6" int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+205        	estimate "Athlete 11 +8" int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+206        	estimate "Athlete 12 -6" int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+207        	estimate "Athlete 12 +8" int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+208        	estimate "Athlete 13 -6" int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+209        	estimate "Athlete 13 -6" int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+210        run;
+NOTE: PROC MIXED data=MON.DATA1
+

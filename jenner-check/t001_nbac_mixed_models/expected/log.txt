@@ -1,0 +1,174 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* library standing in for the tutorial's nbac library */
+5          libname nbac '.';
+NOTE: Library NBAC assigned path=..
+6
+7          /* sample rows from nba_combine/data.csv */
+8          data nbac.data;
+9          	infile datalines dsd truncover;
+10         	input season :$7. player :$30. position :$5. height_cm stand_cm weight_kg jump_cm;
+11         	datalines;
+102        ;
+103        run;
+NOTE: DATA NBAC.DATA
+
+NOTE: Processing inline DATALINES (90 lines)
+
+NOTE: The data set NBAC.DATA has 90 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+104
+105        * Let's think about building models.
+106        * When building statistical models, our aim is to gain an understanding of what is
+107        * truely happening when we get a set of data. We account for statistical variability
+108        * in the data and use this to understand trends within the data. Within frequentist
+109        * statistics, this means we try to estimate the mean of the data we have, given the
+110        * predictors/independent variables/fixed effects/random effects we have added to the
+111        * model.
+112
+113        * We are going to focus on linear models. Linear models are 'additive' models, which
+114        * means that every independent variable you add to the model provides an adjustment to
+115        * the final output of the model depending on the data you give it. A linear model
+116        * requires the following assumptions to be met:
+117
+118        	* LINEAR RELATIONSHIP
+119        	* NORMALITY - the RESIDUALS should be normally distributed
+120        	* HOMOSCEDASTICITY - the RESIDUALS should be roughly symmetric about the x-axis
+121        	* if plotted against the predictors/independent variables.
+122        		* DATA INDEPENDENCE can have an impact here. Using methods such as ANOVAs,
+123        		* data are assumed to be independent from one another. Mixed models allow us
+124        		* to account for any lack of independence.
+125
+126        * We will work through how to check these assumptions over the course of the next few
+127        * models. For now, let's move on to the statistical modelling process. Typically, it
+128        * makes sense to start with an 'intercept' and build a model from there. In an
+129        * intercept only model, the intercept represents the 'grand' mean of the data. The
+130        * code for an intercept only model is below;
+131        proc mixed data=nbac.data plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+132        	model jump_cm = / solution;
+133        	estimate "Intercept" int 1/cl;
+134        run;
+NOTE: PROC MIXED data=NBAC.DATA
+
+135
+136        * So now we have a mean for each season, we could run some comparisons between seasons
+137        * to see if there are any statistical differences but let's see if we can improve the
+138        * model first. If we look at the data plot, focussing on C, SF and SG, we can see that
+139        * there are differences in the observed jump heights between them. If we can account
+140        * for these differences, we might be able to improve the model. Let's add position to
+141        * the model as an independent variable to make a Two way ANOVA;
+142        proc mixed data=nbac.data plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+143        	class season position;
+144        	model jump_cm = season position/ solution;
+145        	lsmeans season position/cl;
+146        	estimate "Intercept" int 1/cl;
+147
+148        	estimate "C: 1" int 1 season 0 0 0 0 0 0 0 0 0 1 position 1 /cl;
+149        	estimate "C: 2" int 1 season 0 0 0 0 0 0 0 0 1 0 position 1 /cl;
+150        	estimate "C: 3" int 1 season 0 0 0 0 0 0 0 1 0 0 position 1 /cl;
+151        	estimate "C: 4" int 1 season 0 0 0 0 0 0 1 0 0 0 position 1 /cl;
+152        	estimate "C: 5" int 1 season 0 0 0 0 0 1 0 0 0 0 position 1 /cl;
+153        	estimate "C: 6" int 1 season 0 0 0 0 1 0 0 0 0 0 position 1 /cl;
+154        	estimate "C: 7" int 1 season 0 0 0 1 0 0 0 0 0 0 position 1 /cl;
+155        	estimate "C: 8" int 1 season 0 0 1 0 0 0 0 0 0 0 position 1 /cl;
+156        	estimate "C: 9" int 1 season 0 1 0 0 0 0 0 0 0 0 position 1 /cl;
+157        	estimate "C: 10" int 1 season 1 0 0 0 0 0 0 0 0 0 position 1 /cl;
+158
+159        	estimate "SF: 1" int 1 season 0 0 0 0 0 0 0 0 0 1 position 0 0 0 0 0 1 /cl;
+160        	estimate "SF: 2" int 1 season 0 0 0 0 0 0 0 0 1 0 position 0 0 0 0 0 1 /cl;
+161        	estimate "SF: 3" int 1 season 0 0 0 0 0 0 0 1 0 0 position 0 0 0 0 0 1 /cl;
+162        	estimate "SF: 4" int 1 season 0 0 0 0 0 0 1 0 0 0 position 0 0 0 0 0 1 /cl;
+163        	estimate "SF: 5" int 1 season 0 0 0 0 0 1 0 0 0 0 position 0 0 0 0 0 1 /cl;
+164        	estimate "SF: 6" int 1 season 0 0 0 0 1 0 0 0 0 0 position 0 0 0 0 0 1 /cl;
+165        	estimate "SF: 7" int 1 season 0 0 0 1 0 0 0 0 0 0 position 0 0 0 0 0 1 /cl;
+166        	estimate "SF: 8" int 1 season 0 0 1 0 0 0 0 0 0 0 position 0 0 0 0 0 1 /cl;
+167        	estimate "SF: 9" int 1 season 0 1 0 0 0 0 0 0 0 0 position 0 0 0 0 0 1 /cl;
+168        	estimate "SF: 10" int 1 season 1 0 0 0 0 0 0 0 0 0 position 0 0 0 0 0 1 /cl;
+169
+170        	estimate "SG: 1" int 1 season 0 0 0 0 0 0 0 0 0 1 position 0 0 0 0 0 0 0 1 /cl;
+171        	estimate "SG: 2" int 1 season 0 0 0 0 0 0 0 0 1 0 position 0 0 0 0 0 0 0 1 /cl;
+172        	estimate "SG: 3" int 1 season 0 0 0 0 0 0 0 1 0 0 position 0 0 0 0 0 0 0 1 /cl;
+173        	estimate "SG: 4" int 1 season 0 0 0 0 0 0 1 0 0 0 position 0 0 0 0 0 0 0 1 /cl;
+174        	estimate "SG: 5" int 1 season 0 0 0 0 0 1 0 0 0 0 position 0 0 0 0 0 0 0 1 /cl;
+175        	estimate "SG: 6" int 1 season 0 0 0 0 1 0 0 0 0 0 position 0 0 0 0 0 0 0 1 /cl;
+176        	estimate "SG: 7" int 1 season 0 0 0 1 0 0 0 0 0 0 position 0 0 0 0 0 0 0 1 /cl;
+177        	estimate "SG: 8" int 1 season 0 0 1 0 0 0 0 0 0 0 position 0 0 0 0 0 0 0 1 /cl;
+178        	estimate "SG: 9" int 1 season 0 1 0 0 0 0 0 0 0 0 position 0 0 0 0 0 0 0 1 /cl;
+179        	estimate "SG: 10" int 1 season 1 0 0 0 0 0 0 0 0 0 position 0 0 0 0 0 0 0 1 /cl;
+180        run;
+NOTE: PROC MIXED data=NBAC.DATA
+
+181
+182        * OK, we have a decision to make now. According to our assumptions, we can see that
+183        * we must account for position in some way because the data are clustered in some way
+184        * around each position. Therefore, we need to decide whether we truely cared about
+185        * estimating the mean for the position variable or if we just wanted to account for
+186        * the similarities within that position. This decision is important because there are
+187        * actually two ways we can put an independent variable into a model:
+188
+189        	* Fixed effects, which estimate the mean of each class
+190        	* Random effects, which estimate the standard deviation across the classes
+191
+192        * So far, our ANOVAs have used fixed effects only. Let's now move on to show a model
+193        * with fixed and random effects - a mixed model. We use season as our fixed effect
+194        * because we definitely want to know the means and differences between means for this
+195        * independent variable. However, we now switch position to be a random effect rather
+196        * than a fixed effect as we decide we are not too worried by comparing differences
+197        * between positions, we just want to account for the differences occurring. The model
+198        * code for this RANDOM INTERCEPTS model is below;
+199        proc mixed data=nbac.data plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+200        	class season position;
+201        	model jump_cm = season;
+202        	random intercept/subject=position solution;
+203        	lsmeans season/cl;
+204        	estimate "Intercept" int 1/cl;
+205
+206        	estimate "C" int 1 | int 1 / subject 1 0 0 0 0 0 0 0 0 cl;
+207        	estimate "C_PF" int 1 | int 1 / subject 0 1 0 0 0 0 0 0 0 cl;
+208        	estimate "PF" int 1 | int 1 / subject 0 0 1 0 0 0 0 0 0 cl;
+209        	estimate "PF_SF" int 1 | int 1 / subject 0 0 0 1 0 0 0 0 0 cl;
+210        	estimate "PG" int 1 | int 1 / subject 0 0 0 0 1 0 0 0 0 cl;
+211        	estimate "SF" int 1 | int 1 / subject 0 0 0 0 0 1 0 0 0 cl;
+212        	estimate "SF_SG" int 1 | int 1 / subject 0 0 0 0 0 0 1 0 0 cl;
+213        	estimate "SG" int 1 | int 1 / subject 0 0 0 0 0 0 0 1 0 cl;
+214        	estimate "SG_PG" int 1 | int 1 / subject 0 0 0 0 0 0 0 0 1 cl;
+215
+216        	estimate "C: 1" int 1 season 0 0 0 0 0 0 0 0 0 1 | int 1 / subject 1 cl;
+217        	estimate "C: 2" int 1 season 0 0 0 0 0 0 0 0 1 0 | int 1 / subject 1 cl;
+218        	estimate "C: 3" int 1 season 0 0 0 0 0 0 0 1 0 0 | int 1 / subject 1 cl;
+219        	estimate "C: 4" int 1 season 0 0 0 0 0 0 1 0 0 0 | int 1 / subject 1 cl;
+220        	estimate "C: 5" int 1 season 0 0 0 0 0 1 0 0 0 0 | int 1 / subject 1 cl;
+221        	estimate "C: 6" int 1 season 0 0 0 0 1 0 0 0 0 0 | int 1 / subject 1 cl;
+222        	estimate "C: 7" int 1 season 0 0 0 1 0 0 0 0 0 0 | int 1 / subject 1 cl;
+223        	estimate "C: 8" int 1 season 0 0 1 0 0 0 0 0 0 0 | int 1 / subject 1 cl;
+224        	estimate "C: 9" int 1 season 0 1 0 0 0 0 0 0 0 0 | int 1 / subject 1 cl;
+225        	estimate "C: 10" int 1 season 1 0 0 0 0 0 0 0 0 0 | int 1 / subject 1 cl;
+226
+227        	estimate "SF: 1" int 1 season 0 0 0 0 0 0 0 0 0 1 | int 1 / subject 0 0 0 0 0 1 cl;
+228        	estimate "SF: 2" int 1 season 0 0 0 0 0 0 0 0 1 0 | int 1 / subject 0 0 0 0 0 1 cl;
+229        	estimate "SF: 3" int 1 season 0 0 0 0 0 0 0 1 0 0 | int 1 / subject 0 0 0 0 0 1 cl;
+230        	estimate "SF: 4" int 1 season 0 0 0 0 0 0 1 0 0 0 | int 1 / subject 0 0 0 0 0 1 cl;
+231        	estimate "SF: 5" int 1 season 0 0 0 0 0 1 0 0 0 0 | int 1 / subject 0 0 0 0 0 1 cl;
+232        	estimate "SF: 6" int 1 season 0 0 0 0 1 0 0 0 0 0 | int 1 / subject 0 0 0 0 0 1 cl;
+233        	estimate "SF: 7" int 1 season 0 0 0 1 0 0 0 0 0 0 | int 1 / subject 0 0 0 0 0 1 cl;
+234        	estimate "SF: 8" int 1 season 0 0 1 0 0 0 0 0 0 0 | int 1 / subject 0 0 0 0 0 1 cl;
+235        	estimate "SF: 9" int 1 season 0 1 0 0 0 0 0 0 0 0 | int 1 / subject 0 0 0 0 0 1 cl;
+236        	estimate "SF: 10" int 1 season 1 0 0 0 0 0 0 0 0 0 | int 1 / subject 0 0 0 0 0 1 cl;
+237
+238        	estimate "SG: 1" int 1 season 0 0 0 0 0 0 0 0 0 1 | int 1 / subject 0 0 0 0 0 0 0 1 cl;
+239        	estimate "SG: 2" int 1 season 0 0 0 0 0 0 0 0 1 0 | int 1 / subject 0 0 0 0 0 0 0 1 cl;
+240        	estimate "SG: 3" int 1 season 0 0 0 0 0 0 0 1 0 0 | int 1 / subject 0 0 0 0 0 0 0 1 cl;
+241        	estimate "SG: 4" int 1 season 0 0 0 0 0 0 1 0 0 0 | int 1 / subject 0 0 0 0 0 0 0 1 cl;
+242        	estimate "SG: 5" int 1 season 0 0 0 0 0 1 0 0 0 0 | int 1 / subject 0 0 0 0 0 0 0 1 cl;
+243        	estimate "SG: 6" int 1 season 0 0 0 0 1 0 0 0 0 0 | int 1 / subject 0 0 0 0 0 0 0 1 cl;
+244        	estimate "SG: 7" int 1 season 0 0 0 1 0 0 0 0 0 0 | int 1 / subject 0 0 0 0 0 0 0 1 cl;
+245        	estimate "SG: 8" int 1 season 0 0 1 0 0 0 0 0 0 0 | int 1 / subject 0 0 0 0 0 0 0 1 cl;
+246        	estimate "SG: 9" int 1 season 0 1 0 0 0 0 0 0 0 0 | int 1 / subject 0 0 0 0 0 0 0 1 cl;
+247        	estimate "SG: 10" int 1 season 1 0 0 0 0 0 0 0 0 0 | int 1 / subject 0 0 0 0 0 0 0 1 cl;
+248        run;
+NOTE: PROC MIXED data=NBAC.DATA
+

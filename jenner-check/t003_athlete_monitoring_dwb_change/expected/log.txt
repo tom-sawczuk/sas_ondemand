@@ -1,0 +1,144 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* library standing in for the tutorial's mon library */
+5          libname mon '.';
+NOTE: Library MON assigned path=..
+6
+7          /* sample rows from athlete_monitoring/data_1.csv and data_2.csv */
+8          data mon.data1;
+9          	infile datalines dsd truncover;
+10         	input NameID DWB100 mcsleep_sas mcload_sas z2sleep z2load zgroupsleep;
+11         	datalines;
+103        ;
+104        run;
+NOTE: DATA MON.DATA1
+
+NOTE: Processing inline DATALINES (91 lines)
+
+NOTE: The data set MON.DATA1 has 91 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+105
+106        data mon.data2;
+107        	infile datalines dsd truncover;
+108        	input player_id change_DWB z2prev_DWB z2sleep z2load match;
+109        	datalines;
+201        ;
+202        run;
+NOTE: DATA MON.DATA2
+
+NOTE: Processing inline DATALINES (91 lines)
+
+NOTE: The data set MON.DATA2 has 91 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+203
+204
+205        * And the really cool thing is that we can get individual slopes for the training load
+206        * as well! Let's try that now.;
+207        proc mixed data=mon.data1 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+208        	class NameID;
+209        	model DWB100 = mcsleep_sas mcload_sas/solution;
+210        	random intercept mcsleep_sas mcload_sas/subject=NameID solution type=un;
+211        	estimate "1hr sleep" mcsleep_sas 1/cl;
+212        	estimate "1 unit load" mcload_sas 1/cl;
+213        	estimate "Intercept -6" int 1 mcsleep_sas -6/cl;
+214        	estimate "Intercept +8" int 1 mcsleep_sas 8/cl;
+215        	estimate "Athlete 9 -6"  int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 1 cl;
+216        	estimate "Athlete 9 +8"  int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 1 cl;
+217        	estimate "Athlete 11 -6" int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+218        	estimate "Athlete 11 +8" int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+219        	estimate "Athlete 12 -6" int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+220        	estimate "Athlete 12 +8" int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+221        	estimate "Athlete 13 -6" int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+222        	estimate "Athlete 13 -6" int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+223        run;
+NOTE: PROC MIXED data=MON.DATA1
+
+224
+225        * Unfortunately, we run into problems because the two covariates aren't on the same
+226        * scale. 1 hr of sleep has a much greater effect than 1 unit of training load, so it
+227        * overpowers the effect of load and makes it difficult for the model to estimate
+228        * parameters for both. The way to resolve this is to put both variables on the same
+229        * scale so that they can be treated equally. As per Gelman(2008), we use a scale which
+230        * standardises sleep and training load to two within-participant standard deviation
+231        * changes here and run the model again;
+232        proc mixed data=mon.data1 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+233        	class NameID;
+234        	model DWB100 = z2sleep z2load/solution;
+235        	random intercept z2sleep z2load/subject=NameID type=un;
+236        	estimate "2SD+ sleep" z2sleep 1/cl;
+237        	estimate "2SD+ load" z2load 1/cl;
+238        	estimate "Intercept -1SD" int 1 z2sleep -0.5 z2load -0.5/cl;
+239        	estimate "Intercept +1SD" int 1 z2sleep 0.5 z2load 0.5/cl;
+240        	estimate "Athlete 9 -1SD"  int 1 z2sleep -0.5 z2load -0.5| int 1 z2sleep -0.5 z2load -0.5/subject 0 0 0 0 0 0 0 0 1 cl;
+241        	estimate "Athlete 9 +1SD"  int 1 z2sleep 0.5 z2load 0.5| int 1 z2sleep 0.5 z2load 0.5/subject 0 0 0 0 0 0 0 0 1 cl;
+242        	estimate "Athlete 11 -1SD" int 1 z2sleep -0.5 z2load -0.5| int 1 z2sleep -0.5 z2load -0.5/subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+243        	estimate "Athlete 11 +1SD" int 1 z2sleep 0.5 z2load 0.5| int 1 z2sleep 0.5 z2load 0.5/subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+244        	estimate "Athlete 12 -1SD" int 1 z2sleep -0.5 z2load -0.5| int 1 z2sleep -0.5 z2load -0.5/subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+245        	estimate "Athlete 12 +1SD" int 1 z2sleep 0.5 z2load 0.5| int 1 z2sleep 0.5 z2load 0.5/subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+246        	estimate "Athlete 13 -1SD" int 1 z2sleep -0.5 z2load -0.5| int 1 z2sleep -0.5 z2load -0.5/subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+247        	estimate "Athlete 13 +1SD" int 1 z2sleep 0.5 z2load 0.5| int 1 z2sleep 0.5 z2load 0.5/subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+248        run;
+NOTE: PROC MIXED data=MON.DATA1
+
+249
+250
+251
+252
+253        * There's a problem with this model though. So far, all we can say is that reducing
+254        * sleep duration and increasing training load is associated with a lower DWB score the
+255        * next day. Unfortunately, with the model we have run, we haven't yet established the
+256        * influence of either variable on the CHANGE in DWB. And that's what we are really
+257        * interested in. So let's do that now using a reformatted version of the dataset;
+258        proc mixed data=mon.data2 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+259        	class player_id;
+260        	model change_DWB = z2prev_DWB z2sleep z2load/solution;
+261        	random intercept z2sleep z2load/subject=player_id type=un;
+262        	estimate "2SD+ sleep" z2sleep 1/cl;
+263        	estimate "2SD+ TL" z2load 1/cl;
+264        run;
+NOTE: PROC MIXED data=MON.DATA2
+
+265
+266        * Finally, there are numerous other things you could consider, but let's consider
+267        * the additive effect of match load. Does playing in a match have an additional
+268        * impact on the DWB change above and beyond that expected by the load itself?;
+269        proc mixed data=mon.data2 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+270        	class player_id;
+271        	model change_DWB = z2prev_DWB z2sleep z2load match/solution;
+272        	random intercept z2sleep z2load/subject=player_id type=un;
+273        	estimate "2SD+ sleep" z2sleep 1/cl;
+274        	estimate "2SD+ load" z2load 1/cl;
+275        	estimate "2SD+ load with match" z2load 1 match 1/cl;
+276        	estimate "2SD+ load w/o match" z2load 1 match 0/cl;
+277        run;
+NOTE: PROC MIXED data=MON.DATA2
+
+278
+279        * And because we've added match as a covariate, we can also attempt to understand the
+280        * between athlete differences in the effect of match exposure on DWB change. This helps
+281        * us to understand whether some athletes experience a greater change in DWB post-match
+282        * exposure than others or if the response is fairly uniform across all athletes;
+283        proc mixed data=mon.data2 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+284        	class player_id;
+285        	model change_DWB = z2prev_DWB z2sleep z2load match/solution;
+286        	random intercept z2sleep z2load/subject=player_id type=un;
+287        	random match/subject=player_id;
+288        	estimate "2SD+ previous DWB" z2prev_DWB 1/cl;
+289        	estimate "2SD+ sleep" z2sleep 1/cl;
+290        	estimate "2SD+ load" z2load 1/cl;
+291        	estimate "Match exposure" match 1 /cl;
+292        	estimate "2SD+ load with match" z2load 1 match 0/cl;
+293        	estimate "2SD+ load w/o match" z2load 1 match 1/cl;
+294        	estimate "Player 9 2SD+ load with match" z2load 1 match 1 | z2load 1 match 1 / subject 0 0 0 0 0 0 0 0 1 cl;
+295        	estimate "Player 9 2SD+ load w/o match" z2load 1 match 0 | z2load 1 / subject 0 0 0 0 0 0 0 0 1 cl;
+296        	estimate "Player 12 2SD+ load with match" z2load 1 match 1 | z2load 1 match 1 / subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+297        	estimate "Player 12 2SD+ load w/o match" z2load 1 match 0 | z2load 1 / subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+298        run;
+NOTE: PROC MIXED data=MON.DATA2
+

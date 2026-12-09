@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-09T11:11:35.525041Z",
+  "_captured_run_id": "r_225de0282b974581a5d70f67ca366eff",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set NBAC.DATA has 90 observations and 7 variables.",
+    "NOTE: PROC MIXED data="
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
