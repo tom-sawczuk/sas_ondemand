@@ -1,0 +1,351 @@
+                                                   The Jenner System             11:11 Wednesday, December 9, 2026     1
+
+                                                  The Mixed Procedure
+                                                   Model Information                  
+
+                                  Data Set                                   NBAC.DATA
+                                  Dependent Variable                           jump_cm
+                                  Covariance Structure                        Diagonal
+                                  Estimation Method                               REML
+                                  Residual Variance Method                     Profile
+                                  Fixed Effects SE Method                  Model-Based
+                                  Degrees of Freedom Method                   Residual
+                                  Plots Requested            studentpanel, conditional
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         1
+                                            Columns in X                  1
+                                            Columns in Z                  0
+                                            Subjects                      1
+                                            Max Obs per Subject          78
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            90
+                                       Number of Observations Used            78
+                                       Number of Observations Not Used        12
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates                           
+
+                  Cov Parm  Estimate  Standard Error   Z Value    Pr > Z     Alpha     Lower     Upper
+                  --------  --------  --------------  --------  --------  --------  --------  --------
+                  Residual   86.5799         13.9536      6.20    <.0001    0.0500   64.6256    122.05
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        566.4
+                                           AIC (Smaller is Better)      568.4
+                                           AICC (Smaller is Better)     568.4
+                                           BIC (Smaller is Better)      570.7
+
+                                              Solution for Fixed Effects                    
+
+                           Effect     Estimate  Standard Error        DF   t Value  Pr > |t|
+                           ---------  --------  --------------  --------  --------  --------
+                           Intercept   91.0167          1.0536        77     86.39    <.0001
+
+                                                       Estimates                                           
+
+            Label      Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+            ---------  --------  --------------  --------  --------  --------  --------  --------  --------
+            Intercept   91.0167          1.0536        77     86.39    <.0001      0.05   88.9188   93.1146
+                                                   The Jenner System             11:11 Wednesday, December 9, 2026     2
+
+                                                  The Mixed Procedure
+                                                   Model Information                  
+
+                                  Data Set                                   NBAC.DATA
+                                  Dependent Variable                           jump_cm
+                                  Covariance Structure                        Diagonal
+                                  Estimation Method                               REML
+                                  Residual Variance Method                     Profile
+                                  Fixed Effects SE Method                  Model-Based
+                                  Degrees of Freedom Method                   Residual
+                                  Plots Requested            studentpanel, conditional
+
+                                                Class Level Information                                      
+
+          Class       Levels  Values                                                                         
+          --------  --------  -------------------------------------------------------------------------------
+          season          10  2011-12 2012-13 2013-14 2014-15 2015-16 2016-17 2017-18 2018-19 2019-20 2020-21
+          position         9  C C_PF PF PF_SF PG SF SF_SG SG SG_PG                                           
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         1
+                                            Columns in X                 20
+                                            Columns in Z                  0
+                                            Subjects                      1
+                                            Max Obs per Subject          78
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            90
+                                       Number of Observations Used            78
+                                       Number of Observations Not Used        12
+
+                                               Convergence criteria met.
+
+
+                                             Covariance Parameter Estimates                           
+
+                  Cov Parm  Estimate  Standard Error   Z Value    Pr > Z     Alpha     Lower     Upper
+                  --------  --------  --------------  --------  --------  --------  --------  --------
+                  Residual   71.1773         12.9951      5.48    <.0001    0.0500   51.2696    105.50
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        461.1
+                                           AIC (Smaller is Better)      463.1
+                                           AICC (Smaller is Better)     463.2
+                                           BIC (Smaller is Better)      465.2
+
+                                              Solution for Fixed Effects                              
+
+                 Effect     season    position  Estimate  Standard Error        DF   t Value  Pr > |t|
+                 ---------  --------  --------  --------  --------------  --------  --------  --------
+                 Intercept                        100.36          4.3579        60     23.03    <.0001
+                 season     2011-12              -9.5849          4.3129        60     -2.22    0.0300
+                 season     2012-13              -6.1893          4.4211        60     -1.40    0.1667
+                 season     2013-14              -2.1584          4.4112        60     -0.49    0.6264
+                 season     2014-15              -2.0540          4.5551        60     -0.45    0.6537
+                 season     2015-16              -7.4365          4.5945        60     -1.62    0.1108
+                 season     2016-17              -2.4759          4.4112        60     -0.56    0.5767
+                 season     2017-18              -6.1277          4.6730        60     -1.31    0.1948
+                 season     2018-19              -3.4987          4.4219        60     -0.79    0.4319
+                 season     2019-20              -5.5246          4.5903        60     -1.20    0.2335
+                 season     2020-21                    0               .         .         .         .
+                 position             C         -10.8353          4.5524        60     -2.38    0.0205
+                 position             C_PF      -13.3428          4.6028        60     -2.90    0.0052
+                 position             PF         -9.0350          4.2350        60     -2.13    0.0370
+                 position             PF_SF      -7.0575          4.5538        60     -1.55    0.1264
+                 position             PG         0.02832          4.2113        60      0.01    0.9947
+                 position             SF         -4.4295          4.4306        60     -1.00    0.3214
+                 position             SF_SG      -2.1935          4.3627        60     -0.50    0.6170
+                 position             SG          1.5037          4.2723        60      0.35    0.7261
+                 position             SG_PG            0               .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    season           9        60      0.95    0.4917
+                                    position         8        60      3.26    0.0038
+
+                                                  Least Squares Means                                      
+                                                     Effect=season                                         
+
+             season    Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+             --------  --------  --------------  --------  --------  --------  --------  --------  --------
+             2011-12    85.7366          2.8518        60     30.06    <.0001      0.05   80.0322   91.4411
+             2012-13    89.1322          3.0070        60     29.64    <.0001      0.05   83.1173   95.1470
+             2013-14    93.1631          2.9996        60     31.06    <.0001      0.05   87.1631   99.1632
+             2014-15    93.2675          3.1901        60     29.24    <.0001      0.05   86.8863   99.6486
+             2015-16    87.8850          3.2404        60     27.12    <.0001      0.05   81.4032   94.3668
+             2016-17    92.8456          2.9996        60     30.95    <.0001      0.05   86.8456   98.8457
+             2017-18    89.1938          3.2959        60     27.06    <.0001      0.05   82.6012   95.7865
+             2018-19    91.8228          3.0069        60     30.54    <.0001      0.05   85.8081   97.8376
+             2019-20    89.7969          3.2367        60     27.74    <.0001      0.05   83.3225   96.2712
+             2020-21    95.3215          3.2296        60     29.52    <.0001      0.05   88.8614    101.78
+
+                                                  Least Squares Means                                      
+                                                    Effect=position                                        
+
+             position  Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+             --------  --------  --------------  --------  --------  --------  --------  --------  --------
+             C          85.0214          3.2570        60     26.10    <.0001      0.05   78.5065   91.5363
+             C_PF       82.5139          3.2552        60     25.35    <.0001      0.05   76.0025   89.0252
+             PF         86.8217          2.5674        60     33.82    <.0001      0.05   81.6861   91.9573
+             PF_SF      88.7992          3.2559        60     27.27    <.0001      0.05   82.2865   95.3120
+             PG         95.8850          2.6679        60     35.94    <.0001      0.05   90.5484    101.22
+             SF         91.4272          3.0264        60     30.21    <.0001      0.05   85.3735   97.4809
+             SF_SG      93.6632          2.8786        60     32.54    <.0001      0.05   87.9050   99.4213
+             SG         97.3604          2.7065        60     35.97    <.0001      0.05   91.9466    102.77
+             SG_PG      95.8567          3.2584        60     29.42    <.0001      0.05   89.3389    102.37
+
+                                                       Estimates                                           
+
+            Label      Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+            ---------  --------  --------------  --------  --------  --------  --------  --------  --------
+            Intercept   90.8165          0.9811        60     92.56    <.0001      0.05   88.8540   92.7790
+            C: 1        89.5264          4.3730        60     20.47    <.0001      0.05   80.7792   98.2736
+            C: 2        84.0017          4.3602        60     19.27    <.0001      0.05   75.2801   92.7234
+            C: 3        86.0277          4.2423        60     20.28    <.0001      0.05   77.5418   94.5136
+            C: 4        83.3987          4.3985        60     18.96    <.0001      0.05   74.6003   92.1971
+            C: 5        87.0505          4.2393        60     20.53    <.0001      0.05   78.5706   95.5304
+            C: 6        82.0899          4.7027        60     17.46    <.0001      0.05   72.6831   91.4967
+            C: 7        87.4723          4.6719        60     18.72    <.0001      0.05   78.1272   96.8174
+            C: 8        87.3680          4.2393        60     20.61    <.0001      0.05   78.8881   95.8479
+            C: 9        83.3370          4.2424        60     19.64    <.0001      0.05   74.8509   91.8232
+            C: 10       79.9415          4.4439        60     17.99    <.0001      0.05   71.0523   88.8306
+            SF: 1       95.9322          4.2380        60     22.64    <.0001      0.05   87.4549    104.41
+            SF: 2       90.4076          4.5337        60     19.94    <.0001      0.05   81.3389   99.4763
+            SF: 3       92.4335          4.1047        60     22.52    <.0001      0.05   84.2229    100.64
+            SF: 4       89.8045          4.5746        60     19.63    <.0001      0.05   80.6539   98.9552
+            SF: 5       93.4563          4.1167        60     22.70    <.0001      0.05   85.2218    101.69
+            SF: 6       88.4957          4.2289        60     20.93    <.0001      0.05   80.0367   96.9547
+            SF: 7       93.8782          4.2014        60     22.34    <.0001      0.05   85.4741    102.28
+            SF: 8       93.7738          4.1167        60     22.78    <.0001      0.05   85.5393    102.01
+            SF: 9       89.7429          4.1048        60     21.86    <.0001      0.05   81.5321   97.9536
+            SF: 10      86.3473          4.0068        60     21.55    <.0001      0.05   78.3325   94.3622
+            SG: 1        101.87          4.3448        60     23.45    <.0001      0.05   93.1744    110.56
+            SG: 2       96.3408          4.0791        60     23.62    <.0001      0.05   88.1812    104.50
+            SG: 3       98.3667          3.9348        60     25.00    <.0001      0.05   90.4959    106.24
+            SG: 4       95.7377          4.1098        60     23.30    <.0001      0.05   87.5170    103.96
+            SG: 5       99.3895          3.9630        60     25.08    <.0001      0.05   91.4625    107.32
+            SG: 6       94.4289          4.0711        60     23.20    <.0001      0.05   86.2855    102.57
+            SG: 7       99.8114          3.7821        60     26.39    <.0001      0.05   92.2461    107.38
+            SG: 8       99.7070          3.9630        60     25.16    <.0001      0.05   91.7800    107.63
+            SG: 9       95.6761          3.9352        60     24.31    <.0001      0.05   87.8046    103.55
+            SG: 10      92.2805          3.8237        60     24.13    <.0001      0.05   84.6320   99.9290
+                                                   The Jenner System             11:11 Wednesday, December 9, 2026     3
+
+                                                  The Mixed Procedure
+                                                   Model Information                  
+
+                                  Data Set                                   NBAC.DATA
+                                  Dependent Variable                           jump_cm
+                                  Covariance Structure             Variance Components
+                                  Subject Effect                              position
+                                  Estimation Method                               REML
+                                  Residual Variance Method                     Profile
+                                  Fixed Effects SE Method                  Model-Based
+                                  Degrees of Freedom Method                Containment
+                                  Plots Requested            studentpanel, conditional
+
+                                                Class Level Information                                      
+
+          Class       Levels  Values                                                                         
+          --------  --------  -------------------------------------------------------------------------------
+          season          10  2011-12 2012-13 2013-14 2014-15 2015-16 2016-17 2017-18 2018-19 2019-20 2020-21
+          position         9  C C_PF PF PF_SF PG SF SF_SG SG SG_PG                                           
+
+                                                       Dimensions            
+
+                                           Covariance Parameters            2
+                                           Columns in X                    11
+                                           Columns in Z per Subject         1
+                                           Subjects                         9
+                                           Max Obs per Subject             13
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            90
+                                       Number of Observations Used            78
+                                       Number of Observations Not Used        12
+
+                                                   Iteration History                 
+
+                                  Iteration  Evaluations  -2 Res Log Like   Criterion
+                                  ---------  -----------  ---------------  ----------
+                                          0            1     519.54975450            
+                                          1            2     512.74218584  0.00000170
+                                          2            1     512.74185259  0.00000000
+
+                                               Convergence criteria met.
+
+
+                                            Covariance Parameter Estimates                                 
+
+            Cov Parm   Subject   Estimate  Standard Error   Z Value    Pr > Z     Alpha     Lower     Upper
+            ---------  --------  --------  --------------  --------  --------  --------  --------  --------
+            Intercept  position   19.4241         14.1433      1.37    0.0848    0.0500    6.8190    176.32
+            Residual              71.1178         12.9693      5.48    <.0001    0.0500   51.2445    105.35
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        512.7
+                                           AIC (Smaller is Better)      516.7
+                                           AICC (Smaller is Better)     516.9
+                                           BIC (Smaller is Better)      517.1
+
+                                              Solution for Random Effects                       
+
+                       Effect     position  Estimate  Std Err Pred        DF   t Value  Pr > |t|
+                       ---------  --------  --------  ------------  --------  --------  --------
+                       Intercept  C          -3.8558        2.8616        60     -1.35    0.1829
+                       Intercept  C_PF       -5.4474        2.8600        60     -1.90    0.0616
+                       Intercept  PF         -3.2007        2.6100        60     -1.23    0.2249
+                       Intercept  PF_SF      -1.3885        2.8596        60     -0.49    0.6290
+                       Intercept  PG          3.6483        2.6211        60      1.39    0.1691
+                       Intercept  SF          0.3724        2.7671        60      0.13    0.8934
+                       Intercept  SF_SG       1.9437        2.7161        60      0.72    0.4770
+                       Intercept  SG          4.6881        2.6411        60      1.78    0.0810
+                       Intercept  SG_PG       3.2398        2.8575        60      1.13    0.2614
+
+                                             Type 3 Tests of Fixed Effects          
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    season           9        60      0.91    0.5260
+
+                                                  Least Squares Means                                      
+                                                     Effect=season                                         
+
+             season    Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+             --------  --------  --------------  --------  --------  --------  --------  --------  --------
+             2011-12    85.8639          3.1956        60     26.87    <.0001      0.05   79.4718   92.2559
+             2012-13    89.4891          3.3380        60     26.81    <.0001      0.05   82.8121   96.1660
+             2013-14    93.2624          3.3348        60     27.97    <.0001      0.05   86.5919   99.9329
+             2014-15    93.4229          3.4111        60     27.39    <.0001      0.05   86.5997    100.25
+             2015-16    87.9049          3.5403        60     24.83    <.0001      0.05   80.8232   94.9865
+             2016-17    92.9449          3.3348        60     27.87    <.0001      0.05   86.2744   99.6154
+             2017-18    89.1214          3.5752        60     24.93    <.0001      0.05   81.9700   96.2729
+             2018-19    91.9014          3.3380        60     27.53    <.0001      0.05   85.2245   98.5784
+             2019-20    90.1707          3.5387        60     25.48    <.0001      0.05   83.0922   97.2493
+             2020-21    94.9274          3.5357        60     26.85    <.0001      0.05   87.8550    102.00
+
+                                                       Estimates                                           
+
+            Label      Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+            ---------  --------  --------------  --------  --------  --------  --------  --------  --------
+            Intercept   90.9009          1.7626         8     51.57    <.0001      0.05   86.8364   94.9654
+            C           87.0452          2.6869         8     32.40    <.0001      0.05   80.8490   93.2413
+            C_PF        85.4535          2.6872         8     31.80    <.0001      0.05   79.2568   91.6503
+            PF          87.7002          2.2468         8     39.03    <.0001      0.05   82.5192   92.8813
+            PF_SF       89.5124          2.6878         8     33.30    <.0001      0.05   83.3144   95.7104
+            PG          94.5492          2.3300         8     40.58    <.0001      0.05   89.1762   99.9222
+            SF          91.2733          2.5568         8     35.70    <.0001      0.05   85.3773   97.1694
+            SF_SG       92.8446          2.4616         8     37.72    <.0001      0.05   87.1681   98.5212
+            SG          95.5890          2.3529         8     40.63    <.0001      0.05   90.1632    101.01
+            SG_PG       94.1407          2.6907         8     34.99    <.0001      0.05   87.9359    100.35
+            C: 1        91.0716          3.9969        60     22.79    <.0001      0.05   83.0766   99.0667
+            C: 2        86.3150          3.9910        60     21.63    <.0001      0.05   78.3318   94.2981
+            C: 3        88.0457          3.8485        60     22.88    <.0001      0.05   80.3476   95.7438
+            C: 4        85.2657          4.0205        60     21.21    <.0001      0.05   77.2235   93.3078
+            C: 5        89.0892          3.8466        60     23.16    <.0001      0.05   81.3949   96.7834
+            C: 6        84.0491          4.2331        60     19.86    <.0001      0.05   75.5816   92.5166
+            C: 7        89.5672          4.1282        60     21.70    <.0001      0.05   81.3096   97.8247
+            C: 8        89.4067          3.8466        60     23.24    <.0001      0.05   81.7124   97.1009
+            C: 9        85.6333          3.8485        60     22.25    <.0001      0.05   77.9352   93.3315
+            C: 10       82.0081          3.9496        60     20.76    <.0001      0.05   74.1078   89.9085
+            SF: 1       95.2998          3.9312        60     24.24    <.0001      0.05   87.4363    103.16
+            SF: 2       90.5432          4.1500        60     21.82    <.0001      0.05   82.2420   98.8443
+            SF: 3       92.2739          3.7811        60     24.40    <.0001      0.05   84.7105   99.8372
+            SF: 4       89.4939          4.1806        60     21.41    <.0001      0.05   81.1315   97.8563
+            SF: 5       93.3174          3.7872        60     24.64    <.0001      0.05   85.7417    100.89
+            SF: 6       88.2773          3.9273        60     22.48    <.0001      0.05   80.4215   96.1330
+            SF: 7       93.7954          3.8324        60     24.47    <.0001      0.05   86.1295    101.46
+            SF: 8       93.6349          3.7872        60     24.72    <.0001      0.05   86.0592    101.21
+            SF: 9       89.8615          3.7811        60     23.77    <.0001      0.05   82.2981   97.4249
+            SF: 10      86.2363          3.6707        60     23.49    <.0001      0.05   78.8938   93.5788
+            SG: 1       99.6155          4.0477        60     24.61    <.0001      0.05   91.5188    107.71
+            SG: 2       94.8588          3.8464        60     24.66    <.0001      0.05   87.1648    102.55
+            SG: 3       96.5895          3.6899        60     26.18    <.0001      0.05   89.2086    103.97
+            SG: 4       93.8095          3.8718        60     24.23    <.0001      0.05   86.0648    101.55
+            SG: 5       97.6330          3.7052        60     26.35    <.0001      0.05   90.2215    105.04
+            SG: 6       92.5929          3.8428        60     24.10    <.0001      0.05   84.9063    100.28
+            SG: 7       98.1110          3.5535        60     27.61    <.0001      0.05   91.0029    105.22
+            SG: 8       97.9505          3.7052        60     26.44    <.0001      0.05   90.5390    105.36
+            SG: 9       94.1772          3.6900        60     25.52    <.0001      0.05   86.7960    101.56
+            SG: 10      90.5520          3.5710        60     25.36    <.0001      0.05   83.4088   97.6951

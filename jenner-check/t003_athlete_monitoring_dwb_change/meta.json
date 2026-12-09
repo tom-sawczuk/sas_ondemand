@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_athlete_monitoring_dwb_change",
+  "source_file": "athlete_monitoring/mon_script.sas",
+  "source_blob_sha": "c95c4d96b2d018ac362a0b99fc92e8680d277ce4",
+  "source_commit": "6e7f856398c250150797ea56dcaf2782bc99b92b",
+  "notes": "Athlete monitoring: standardised z2 model and the change-in-DWB models, 91 sample rows each of data_1.csv and data_2.csv inlined"
+}

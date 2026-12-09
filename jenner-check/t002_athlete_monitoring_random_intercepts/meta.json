@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_athlete_monitoring_random_intercepts",
+  "source_file": "athlete_monitoring/mon_script.sas",
+  "source_blob_sha": "c95c4d96b2d018ac362a0b99fc92e8680d277ce4",
+  "source_commit": "6e7f856398c250150797ea56dcaf2782bc99b92b",
+  "notes": "Athlete monitoring: first five PROC MIXED steps (null, grouped sleep, continuous sleep, random slopes, sleep+load), 91 sample rows of data_1.csv inlined"
+}

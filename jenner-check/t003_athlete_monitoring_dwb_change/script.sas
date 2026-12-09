@@ -1,0 +1,292 @@
+/* sample rows from athlete_monitoring/data_1.csv and data_2.csv */
+data mon.data1;
+	infile datalines dsd truncover;
+	input NameID DWB100 mcsleep_sas mcload_sas z2sleep z2load zgroupsleep;
+	datalines;
+1,75,3.4,993.7647059,0.754536002,1.209755586,3
+1,65,-0.6,-336.2352941,-0.133153412,-0.409314723,2
+1,60,-0.6,-246.2352941,-0.133153412,-0.299753574,2
+1,65,-1.6,-291.2352941,-0.355075766,-0.354534148,2
+1,65,-1.6,383.7647059,-0.355075766,0.467174467,2
+1,65,-1.6,-256.2352941,-0.355075766,-0.311927035,2
+1,70,0.4,-231.2352941,0.088768941,-0.281493383,2
+2,75,0.544117647,-336.2352941,0.290243083,-0.439972893,2
+2,45,-0.455882353,463.7647059,-0.243176637,0.33111362,2
+2,,,,,,
+2,65,-0.455882353,-36.23529412,-0.243176637,-0.15081545,2
+2,40,-1.455882353,263.7647059,-0.776596357,0.138341992,1
+2,55,-1.455882353,203.7647059,-0.776596357,0.080510504,1
+2,75,0.544117647,-156.2352941,0.290243083,-0.266478427,2
+3,60,0.776119403,-336.2352941,0.329324263,-0.390066424,2
+3,40,0.776119403,-336.2352941,0.329324263,-0.390066424,2
+3,35,0.776119403,383.7647059,0.329324263,0.396753743,2
+3,35,1.776119403,463.7647059,0.75364591,0.484178206,3
+3,25,0.776119403,263.7647059,0.329324263,0.265617049,2
+3,35,0.776119403,-96.23529412,0.329324263,-0.127793035,2
+3,60,0.776119403,-16.23529412,0.329324263,-0.040368572,2
+4,35,1.098591549,143.7647059,0.283757906,0.080119782,2
+4,35,-0.901408451,263.7647059,-0.232827,0.21360053,2
+4,35,-0.901408451,503.7647059,-0.232827,0.480562025,2
+4,40,0.098591549,323.7647059,0.025465453,0.280340903,2
+4,30,0.098591549,143.7647059,0.025465453,0.080119782,2
+4,35,0.098591549,-96.23529412,0.025465453,-0.186841713,2
+4,,,,,,
+5,,,,,,
+5,,,,,,
+5,80,-0.259259259,243.7647059,-0.090653993,0.157863832,2
+5,75,-0.259259259,563.7647059,-0.090653993,0.466797808,2
+5,70,-1.259259259,143.7647059,-0.440319393,0.061321964,2
+5,100,1.740740741,-336.2352941,0.608676808,-0.402079,3
+5,,,,,,
+6,60,1.290697674,-176.4705882,0.462168219,0.172404058,2
+6,60,-0.709302326,-456.4705882,-0.253984336,-0.384842884,2
+6,55,-0.709302326,443.5294118,-0.253984336,1.406308001,2
+6,55,-0.709302326,-216.4705882,-0.253984336,0.092797352,2
+6,65,0.290697674,-316.4705882,0.104091941,-0.106219413,2
+6,55,-0.709302326,-156.4705882,-0.253984336,0.212207411,2
+6,,,,,,
+7,80,-2.018867925,-156.4705882,-0.87642433,0.00999815,1
+7,,,,,,
+7,85,-0.018867925,203.5294118,-0.008190882,0.764008798,2
+7,80,-0.018867925,-126.4705882,-0.008190882,0.07283237,2
+7,60,0.981132075,-156.4705882,0.425925843,0.00999815,2
+7,70,-1.018867925,113.5294118,-0.442307606,0.575506136,2
+7,,,,,,
+8,,,,,,
+8,50,1.098039216,-81.47058824,0.279799176,0.274833226,2
+8,55,0.098039216,-276.4705882,0.024982069,-0.113518072,2
+8,45,-1.901960784,-276.4705882,-0.484652145,-0.113518072,2
+8,30,0.098039216,33.52941176,0.024982069,0.503860915,2
+8,,,,,,
+8,,,,,,
+9,100,2.853658537,-246.4705882,0.576457013,-0.154799566,3
+9,45,-1.146341463,-456.4705882,-0.231568202,-0.502341747,2
+9,50,-0.146341463,143.5294118,-0.029561898,0.490635913,2
+9,40,-0.146341463,-66.47058824,-0.029561898,0.143093732,2
+9,35,-0.146341463,-246.4705882,-0.029561898,-0.154799566,2
+9,70,0.853658537,-36.47058824,0.172444406,0.192742615,2
+9,80,2.853658537,-246.4705882,0.576457013,-0.154799566,3
+10,50,-3.471910112,-176.4705882,-1.059640285,0.287984175,1
+10,45,-4.471910112,-456.4705882,-1.364844121,-0.389497713,1
+10,55,-0.471910112,-246.4705882,-0.144028777,0.118613703,2
+10,55,-0.471910112,-176.4705882,-0.144028777,0.287984175,2
+10,55,-0.471910112,-246.4705882,-0.144028777,0.118613703,2
+10,50,-0.471910112,-106.4705882,-0.144028777,0.457354647,2
+10,75,2.528089888,-456.4705882,0.771582732,-0.389497713,3
+11,50,-1.724137931,-106.4705882,-0.682072548,0.183239986,1
+11,55,1.275862069,-456.4705882,0.504733686,-0.486989151,3
+11,60,0.275862069,343.5294118,0.109131608,1.044963162,2
+11,55,0.275862069,-16.47058824,0.109131608,0.355584621,2
+11,35,-0.724137931,-106.4705882,-0.28647047,0.183239986,2
+11,45,-0.724137931,23.52941176,-0.28647047,0.432182237,2
+11,55,1.275862069,-336.4705882,0.504733686,-0.257196304,3
+12,90,-0.301587302,-176.4705882,-0.061788404,0.247192332,2
+12,45,-1.301587302,-456.4705882,-0.266665746,-0.38937303,2
+12,55,-3.301587302,-456.4705882,-0.676420428,-0.38937303,1
+12,65,-1.301587302,-336.4705882,-0.266665746,-0.116559304,2
+12,50,-0.301587302,-106.4705882,-0.061788404,0.406333672,2
+12,70,-1.301587302,-336.4705882,-0.266665746,-0.116559304,2
+12,75,0.698412698,-456.4705882,0.143088937,-0.38937303,2
+13,40,1.056603774,-456.4705882,0.582115066,-0.368907501,3
+13,,,,,,
+13,,,,,,
+13,,,,,,
+13,30,1.056603774,-86.47058824,0.582115066,0.330394199,3
+13,15,-0.943396226,-201.4705882,-0.519745595,0.113043671,1
+13,,,,,,
+;
+run;
+
+data mon.data2;
+	infile datalines dsd truncover;
+	input player_id change_DWB z2prev_DWB z2sleep z2load match;
+	datalines;
+1,-10,0.596839975,-0.133153412,-0.409314723,0
+1,-5,0.267358926,-0.133153412,-0.299753574,0
+1,5,0.102618401,-0.355075766,-0.354534148,0
+1,0,0.267358926,-0.355075766,0.467174467,0
+1,0,0.267358926,-0.355075766,-0.311927035,0
+1,5,0.267358926,0.088768941,-0.281493383,0
+1,0,0.43209945,0.088768941,0.868898679,0
+2,-30,0.596839975,-0.243176637,0.33111362,0
+2,,-0.391603173,,,0
+2,,,-0.243176637,-0.15081545,0
+2,-25,0.267358926,-0.776596357,0.138341992,0
+2,15,-0.556343698,-0.776596357,0.080510504,0
+2,20,-0.062122124,0.290243083,-0.266478427,0
+2,-20,0.596839975,-1.310016077,-0.439972893,0
+3,-20,0.102618401,0.329324263,-0.390066424,0
+3,-5,-0.556343698,0.329324263,0.396753743,0
+3,0,-0.721084223,0.75364591,0.484178206,1
+3,-10,-0.721084223,0.329324263,0.265617049,0
+3,10,-1.050565272,0.329324263,-0.127793035,0
+3,25,-0.721084223,0.329324263,-0.040368572,0
+3,0,0.102618401,-0.094997384,-0.390066424,0
+4,0,-0.721084223,-0.232827,0.21360053,0
+4,0,-0.721084223,-0.232827,0.480562025,0
+4,5,-0.721084223,0.025465453,0.280340903,0
+4,-10,-0.556343698,0.025465453,0.080119782,0
+4,5,-0.885824748,0.025465453,-0.186841713,0
+4,,-0.721084223,,,0
+4,,,,,0
+5,,,,,0
+5,,,-0.090653993,0.157863832,0
+5,-5,0.7615805,-0.090653993,0.466797808,1
+5,-5,0.596839975,-0.440319393,0.061321964,0
+5,30,0.43209945,0.608676808,-0.402079,0
+5,,1.420542599,,,0
+5,,,1.657673008,0.177172205,0
+6,0,0.102618401,-0.253984336,-0.384842884,0
+6,-5,0.102618401,-0.253984336,1.406308001,0
+6,0,-0.062122124,-0.253984336,0.092797352,0
+6,10,-0.062122124,0.104091941,-0.106219413,1
+6,-10,0.267358926,-0.253984336,0.212207411,0
+6,,-0.062122124,,,0
+6,,,-0.253984336,-0.384842884,0
+7,,0.7615805,,,0
+7,,,-0.008190882,0.764008798,0
+7,-5,0.926321025,-0.008190882,0.07283237,0
+7,-20,0.7615805,0.425925843,0.00999815,1
+7,10,0.102618401,-0.442307606,0.575506136,0
+7,,0.43209945,,,0
+7,,,0.425925843,-0.199449253,1
+8,,,0.279799176,0.274833226,1
+8,5,-0.226862649,0.024982069,-0.113518072,0
+8,-10,-0.062122124,-0.484652145,-0.113518072,0
+8,-15,-0.391603173,0.024982069,0.503860915,1
+8,,-0.885824748,,,0
+8,,,,,0
+8,,,,,0
+9,-55,1.420542599,-0.231568202,-0.502341747,0
+9,5,-0.391603173,-0.029561898,0.490635913,0
+9,-10,-0.226862649,-0.029561898,0.143093732,0
+9,-5,-0.556343698,-0.029561898,-0.154799566,1
+9,35,-0.721084223,0.172444406,0.192742615,0
+9,10,0.43209945,0.576457013,-0.154799566,0
+9,-30,0.7615805,-0.231568202,0.987124743,0
+10,-5,-0.226862649,-1.364844121,-0.389497713,0
+10,10,-0.391603173,-0.144028777,0.118613703,0
+10,0,-0.062122124,-0.144028777,0.287984175,0
+10,0,-0.062122124,-0.144028777,0.118613703,1
+10,-5,-0.062122124,-0.144028777,0.457354647,0
+10,25,-0.226862649,0.771582732,-0.389497713,0
+10,-20,0.596839975,0.466378896,-0.389497713,0
+11,5,-0.226862649,0.504733686,-0.486989151,0
+11,5,-0.062122124,0.109131608,1.044963162,0
+11,-5,0.102618401,0.109131608,0.355584621,0
+11,-20,-0.062122124,-0.28647047,0.183239986,1
+11,10,-0.721084223,-0.28647047,0.432182237,0
+11,10,-0.391603173,0.504733686,-0.257196304,0
+11,-10,-0.062122124,-1.473276704,-0.486989151,0
+12,-45,1.091061549,-0.266665746,-0.38937303,0
+12,10,-0.391603173,-0.676420428,-0.38937303,0
+12,10,-0.062122124,-0.266665746,-0.116559304,0
+12,-15,0.267358926,-0.061788404,0.406333672,1
+12,20,-0.226862649,-0.266665746,-0.116559304,0
+12,5,0.43209945,0.143088937,-0.38937303,0
+12,5,0.596839975,-0.061788404,-0.025621395,0
+13,,-0.556343698,,,0
+13,,,,,0
+13,,,,,0
+13,,,0.582115066,0.330394199,1
+13,-15,-0.885824748,-0.519745595,0.113043671,0
+13,,-1.380046322,,,0
+13,,,,,0
+;
+run;
+
+
+* And the really cool thing is that we can get individual slopes for the training load
+* as well! Let's try that now.;
+proc mixed data=mon.data1 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+	class NameID;
+	model DWB100 = mcsleep_sas mcload_sas/solution;
+	random intercept mcsleep_sas mcload_sas/subject=NameID solution type=un;
+	estimate "1hr sleep" mcsleep_sas 1/cl;
+	estimate "1 unit load" mcload_sas 1/cl;
+	estimate "Intercept -6" int 1 mcsleep_sas -6/cl;
+	estimate "Intercept +8" int 1 mcsleep_sas 8/cl;
+	estimate "Athlete 9 -6"  int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Athlete 9 +8"  int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Athlete 11 -6" int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Athlete 11 +8" int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Athlete 12 -6" int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Athlete 12 +8" int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Athlete 13 -6" int 1 mcsleep_sas -6| int 1 mcsleep_sas -6/subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Athlete 13 -6" int 1 mcsleep_sas 8| int 1 mcsleep_sas 8/subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+run;
+
+* Unfortunately, we run into problems because the two covariates aren't on the same
+* scale. 1 hr of sleep has a much greater effect than 1 unit of training load, so it
+* overpowers the effect of load and makes it difficult for the model to estimate
+* parameters for both. The way to resolve this is to put both variables on the same
+* scale so that they can be treated equally. As per Gelman(2008), we use a scale which
+* standardises sleep and training load to two within-participant standard deviation 
+* changes here and run the model again;
+proc mixed data=mon.data1 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+	class NameID;
+	model DWB100 = z2sleep z2load/solution;
+	random intercept z2sleep z2load/subject=NameID type=un;
+	estimate "2SD+ sleep" z2sleep 1/cl;
+	estimate "2SD+ load" z2load 1/cl;
+	estimate "Intercept -1SD" int 1 z2sleep -0.5 z2load -0.5/cl;
+	estimate "Intercept +1SD" int 1 z2sleep 0.5 z2load 0.5/cl;
+	estimate "Athlete 9 -1SD"  int 1 z2sleep -0.5 z2load -0.5| int 1 z2sleep -0.5 z2load -0.5/subject 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Athlete 9 +1SD"  int 1 z2sleep 0.5 z2load 0.5| int 1 z2sleep 0.5 z2load 0.5/subject 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Athlete 11 -1SD" int 1 z2sleep -0.5 z2load -0.5| int 1 z2sleep -0.5 z2load -0.5/subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Athlete 11 +1SD" int 1 z2sleep 0.5 z2load 0.5| int 1 z2sleep 0.5 z2load 0.5/subject 0 0 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Athlete 12 -1SD" int 1 z2sleep -0.5 z2load -0.5| int 1 z2sleep -0.5 z2load -0.5/subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Athlete 12 +1SD" int 1 z2sleep 0.5 z2load 0.5| int 1 z2sleep 0.5 z2load 0.5/subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Athlete 13 -1SD" int 1 z2sleep -0.5 z2load -0.5| int 1 z2sleep -0.5 z2load -0.5/subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Athlete 13 +1SD" int 1 z2sleep 0.5 z2load 0.5| int 1 z2sleep 0.5 z2load 0.5/subject 0 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+run;
+
+
+
+
+* There's a problem with this model though. So far, all we can say is that reducing 
+* sleep duration and increasing training load is associated with a lower DWB score the 
+* next day. Unfortunately, with the model we have run, we haven't yet established the 
+* influence of either variable on the CHANGE in DWB. And that's what we are really 
+* interested in. So let's do that now using a reformatted version of the dataset;
+proc mixed data=mon.data2 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+	class player_id;
+	model change_DWB = z2prev_DWB z2sleep z2load/solution;
+	random intercept z2sleep z2load/subject=player_id type=un;
+	estimate "2SD+ sleep" z2sleep 1/cl;
+	estimate "2SD+ TL" z2load 1/cl;
+run;
+
+* Finally, there are numerous other things you could consider, but let's consider
+* the additive effect of match load. Does playing in a match have an additional 
+* impact on the DWB change above and beyond that expected by the load itself?;
+proc mixed data=mon.data2 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+	class player_id;
+	model change_DWB = z2prev_DWB z2sleep z2load match/solution;
+	random intercept z2sleep z2load/subject=player_id type=un;
+	estimate "2SD+ sleep" z2sleep 1/cl;
+	estimate "2SD+ load" z2load 1/cl;
+	estimate "2SD+ load with match" z2load 1 match 1/cl;
+	estimate "2SD+ load w/o match" z2load 1 match 0/cl;
+run;
+
+* And because we've added match as a covariate, we can also attempt to understand the
+* between athlete differences in the effect of match exposure on DWB change. This helps
+* us to understand whether some athletes experience a greater change in DWB post-match
+* exposure than others or if the response is fairly uniform across all athletes;
+proc mixed data=mon.data2 plots(only)=studentpanel(conditional) alpha=0.05 covtest;
+	class player_id;
+	model change_DWB = z2prev_DWB z2sleep z2load match/solution;
+	random intercept z2sleep z2load/subject=player_id type=un;
+	random match/subject=player_id;
+	estimate "2SD+ previous DWB" z2prev_DWB 1/cl;
+	estimate "2SD+ sleep" z2sleep 1/cl;
+	estimate "2SD+ load" z2load 1/cl;
+	estimate "Match exposure" match 1 /cl;
+	estimate "2SD+ load with match" z2load 1 match 0/cl;
+	estimate "2SD+ load w/o match" z2load 1 match 1/cl;
+	estimate "Player 9 2SD+ load with match" z2load 1 match 1 | z2load 1 match 1 / subject 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Player 9 2SD+ load w/o match" z2load 1 match 0 | z2load 1 / subject 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Player 12 2SD+ load with match" z2load 1 match 1 | z2load 1 match 1 / subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+	estimate "Player 12 2SD+ load w/o match" z2load 1 match 0 | z2load 1 / subject 0 0 0 0 0 0 0 0 0 0 0 1 cl;
+run;
